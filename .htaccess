@@ -1,4 +1,15 @@
-ErrorDocument 404 /index.html
+ErrorDocument 404 /404.html
+
+# Запрет публичного доступа к файлу лога заявок
+<Files "leads.log">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</Files>
 
 # Редирект с /index.html на чистый корень /
 <IfModule mod_rewrite.c>

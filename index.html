@@ -205,7 +205,7 @@
 <input type="text" name="details" placeholder="Коротко о проблеме (по желанию)" class="w-full border-b-2 border-gray-300 bg-transparent p-2 focus:outline-none focus:border-brand-blue">
 <p class="text-xs text-gray-600">* Поля, обязательные для заполнения</p>
 <label class="flex items-start gap-2 text-xs text-gray-600 cursor-pointer pt-2">
-<input type="checkbox" required checked class="mt-0.5 accent-brand-blue">
+<input type="checkbox" required class="mt-0.5 accent-brand-blue">
 <span>Нажимая кнопку, вы даете согласие на обработку персональных данных</span>
 </label>
 <button type="submit" class="bg-brand-blue text-white font-bold py-3 px-8 rounded w-full hover:bg-blue-600 transition-colors mt-4">Отправить заявку</button>
@@ -524,7 +524,7 @@
 <p id="work-modal-address" class="text-xs md:text-sm text-gray-400 mb-0.5"></p>
 <h3 id="work-modal-title" class="text-base md:text-xl font-bold leading-snug"></h3>
 </div>
-<button onclick="closeWorkModal()" class="text-gray-400 hover:text-white text-2xl leading-none p-1 ml-4" aria-label="Закрыть">
+<button type="button" onclick="closeWorkModal()" class="text-gray-400 hover:text-white text-2xl leading-none p-1 ml-4" aria-label="Закрыть">
 <i class="fa-solid fa-xmark"></i>
 </button>
 </div>
@@ -532,11 +532,11 @@
 <div class="relative bg-black flex items-center justify-center flex-1 min-h-[260px] md:min-h-[460px] max-h-[65vh] select-none overflow-hidden" id="work-modal-stage">
 <span id="work-modal-badge" class="absolute top-3 left-3 md:top-4 md:left-4 z-10 text-xs md:text-sm font-bold px-3 py-1.5 rounded-md shadow-lg uppercase tracking-wide"></span>
 <span id="work-modal-counter" class="absolute top-3 right-3 md:top-4 md:right-4 z-10 bg-black/70 text-gray-200 text-xs px-2.5 py-1 rounded"></span>
-<button onclick="prevWorkPhoto()" class="absolute left-2 md:left-4 z-10 w-10 h-10 md:w-11 md:h-11 rounded-full bg-black/60 hover:bg-brand-red text-white flex items-center justify-center transition-colors shadow-lg" aria-label="Предыдущее фото">
+<button type="button" onclick="prevWorkPhoto()" class="absolute left-2 md:left-4 z-10 w-10 h-10 md:w-11 md:h-11 rounded-full bg-black/60 hover:bg-brand-red text-white flex items-center justify-center transition-colors shadow-lg" aria-label="Предыдущее фото">
 <i class="fa-solid fa-chevron-left"></i>
 </button>
 <img id="work-modal-img" src="" alt="Фото объекта" class="max-h-[62vh] max-w-full w-auto h-auto object-contain transition-opacity duration-200">
-<button onclick="nextWorkPhoto()" class="absolute right-2 md:right-4 z-10 w-10 h-10 md:w-11 md:h-11 rounded-full bg-black/60 hover:bg-brand-red text-white flex items-center justify-center transition-colors shadow-lg" aria-label="Следующее фото">
+<button type="button" onclick="nextWorkPhoto()" class="absolute right-2 md:right-4 z-10 w-10 h-10 md:w-11 md:h-11 rounded-full bg-black/60 hover:bg-brand-red text-white flex items-center justify-center transition-colors shadow-lg" aria-label="Следующее фото">
 <i class="fa-solid fa-chevron-right"></i>
 </button>
 </div>
