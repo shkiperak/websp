@@ -11,11 +11,18 @@ ErrorDocument 404 /404.html
   </IfModule>
 </Files>
 
-# Редирект с /index.html на чистый корень /
+# Редирект с /index.html и старых URL сайта (301 для сохранения веса в поиске)
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
   RewriteRule ^index\.html$ https://gidrodel.ru/ [R=301,L]
+
+  # 301-редиректы старых страниц (со слешем на конце и без, с очисткой ?etext=/?yadclid=)
+  RewriteRule ^inektsionnaya-gidroizolyatsiya/?$ https://gidrodel.ru/inekciya.html? [R=301,L,NC]
+  RewriteRule ^gidroizolyatsiya-podvala/?$ https://gidrodel.ru/podval.html? [R=301,L,NC]
+  RewriteRule ^uslugi/?$ https://gidrodel.ru/? [R=301,L,NC]
+  RewriteRule ^gidroizolyatsiya-balkona/?$ https://gidrodel.ru/? [R=301,L,NC]
+  RewriteRule ^kontakty/?$ https://gidrodel.ru/? [R=301,L,NC]
 </IfModule>
 
 # Сжатие текстовых файлов (HTML, CSS, JS, SVG, XML)
