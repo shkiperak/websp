@@ -100,6 +100,24 @@ $log_line = sprintf(
     <link rel="icon" type="image/png" href="img/imglogo.png">
 </head>
 <body style="margin:0;font-family:Roboto,Arial,sans-serif;background:#f5f5f5;color:#222;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();
+   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(87441278, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+   <?php if ($sent): ?>ym(87441278, "reachGoal", "lead_sent");<?php endif; ?>
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/87441278" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
     <div style="background:#fff;max-width:480px;width:100%;padding:40px 30px;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,0.08);text-align:center;">
         <?php if ($sent): ?>
             <h1 style="margin:0 0 12px;font-size:26px;color:#0073ad;">Заявка отправлена!</h1>
