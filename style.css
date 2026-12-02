@@ -68,3 +68,21 @@ html {
         display: none !important;
     }
 }
+
+/* Подчёркивание ссылок при наведении (например, телефон на 404.html) */
+.hover\:underline:hover {
+    text-decoration: underline;
+}
+
+/* Кнопки «Подробнее» в карточках услуг (#s3): заливка фирменным синим при наведении */
+.service-more-btn i {
+    transition: color 0.15s;
+}
+.service-more-btn:hover {
+    background-color: #0073ad;
+    border-color: #0073ad;
+    color: #ffffff;
+}
+.service-more-btn:hover i {
+    color: #ffffff;
+}
