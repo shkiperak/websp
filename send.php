@@ -12,7 +12,7 @@ if (!empty($_POST['website'])) {
 }
 
 function render_error_page($title_text, $hint_text = '') {
-    echo '<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Ошибка | ГидроДел</title><link rel="icon" type="image/png" href="img/imglogo.png"></head><body style="font-family:sans-serif;text-align:center;padding:60px 20px;background:#f5f5f5;"><div style="background:#fff;max-width:460px;margin:0 auto;padding:36px 24px;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,0.08);"><h2 style="margin:0 0 12px;color:#222;">' . htmlspecialchars($title_text, ENT_QUOTES, 'UTF-8') . '</h2>';
+    echo '<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Ошибка | ГидроДел</title><link rel="icon" type="image/png" sizes="120x120" href="favicon-120.png"><link rel="icon" href="favicon.ico" sizes="any"></head><body style="font-family:sans-serif;text-align:center;padding:60px 20px;background:#f5f5f5;"><div style="background:#fff;max-width:460px;margin:0 auto;padding:36px 24px;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,0.08);"><h2 style="margin:0 0 12px;color:#222;">' . htmlspecialchars($title_text, ENT_QUOTES, 'UTF-8') . '</h2>';
     if ($hint_text !== '') {
         echo '<p style="margin:0 0 20px;color:#555;font-size:15px;">' . htmlspecialchars($hint_text, ENT_QUOTES, 'UTF-8') . '</p>';
     }
@@ -97,7 +97,7 @@ $log_line = sprintf(
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $sent ? 'Заявка отправлена | ГидроДел' : 'Ошибка отправки | ГидроДел'; ?></title>
-    <link rel="icon" type="image/png" href="img/imglogo.png">
+    <link rel="icon" type="image/png" sizes="120x120" href="favicon-120.png"><link rel="icon" href="favicon.ico" sizes="any">
 </head>
 <body style="margin:0;font-family:Roboto,Arial,sans-serif;background:#f5f5f5;color:#222;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;">
 <!-- Yandex.Metrika counter -->
