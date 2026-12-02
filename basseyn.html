@@ -128,11 +128,13 @@
                 <ul class="text-gray-400 text-sm space-y-2">
                     <li><a href="./" class="hover:text-white">Главная</a></li>
                     <li><a href="./#s3" class="hover:text-white">Все услуги</a></li>
+                    <li><a href="privacy.html" class="hover:text-white">Политика конфиденциальности</a></li>
                 </ul>
             </div>
         </div>
-        <div class="text-center text-gray-500 text-xs mt-10 border-t border-gray-800 pt-6">
-            &copy; 2026 ГидроДел СПб. Все права защищены.
+        <div class="text-center text-gray-500 text-xs mt-10 border-t border-gray-800 pt-6 px-4">
+            <p>&copy; 2026 ООО «ГидроДел» · ИНН 7810724981 · ОГРН 1187847080310. Все права защищены.</p>
+            <p class="mt-1">Информация на сайте, включая цены, носит справочный характер и не является публичной офертой (ст. 437 ГК РФ).</p>
         </div>
     </footer>
     <!-- КОМПАКТНОЕ ОКНО ЗАЯВКИ -->
@@ -151,8 +153,8 @@
                 <input type="text" name="details" placeholder="Коротко о проблеме (по желанию)" class="w-full border-b-2 border-gray-300 bg-transparent p-2 text-sm focus:outline-none focus:border-brand-blue">
                 <p class="text-xs text-gray-600">* Поля, обязательные для заполнения</p>
                 <label class="flex items-start gap-2 text-xs text-gray-600 cursor-pointer pt-1">
-                    <input type="checkbox" required class="mt-0.5 accent-brand-blue">
-                    <span>Нажимая кнопку, вы даете согласие на обработку персональных данных</span>
+                    <input type="checkbox" name="consent" value="1" required class="mt-0.5 accent-brand-blue">
+                    <span>Я даю согласие на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener noreferrer" class="text-brand-blue hover:underline">Политикой конфиденциальности</a></span>
                 </label>
                 <button type="submit" class="bg-brand-blue hover:bg-blue-700 text-white font-bold py-3 px-6 rounded w-full transition-colors">Отправить заявку</button>
             </form>

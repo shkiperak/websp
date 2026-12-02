@@ -39,6 +39,11 @@ if ($phone === '' || strlen($digits) < 7 || strlen($digits) > 15) {
     render_error_page('Укажите корректный номер телефона', 'Например: +7 812 924-60-44');
 }
 
+$consent = (isset($_POST['consent']) && (string)$_POST['consent'] === '1');
+if (!$consent) {
+    render_error_page('Необходимо согласие на обработку персональных данных', 'Поставьте галочку согласия под формой и отправьте заявку повторно.');
+}
+
 // Простая защита от частого спам-флуда (1 заявка раз в 30 секунд с одного IP)
 $ip = isset($_SERVER['REMOTE_ADDR']) ? preg_replace('/[^0-9a-fA-F:\.]/', '', (string)$_SERVER['REMOTE_ADDR']) : 'unknown';
 $lock_file = sys_get_temp_dir() . '/gidrodel_rate_' . md5($ip) . '.txt';
@@ -61,6 +66,7 @@ $message .= "Телефон: " . $phone . "\n";
 $message .= "Имя: " . ($name !== '' ? $name : 'Не указано') . "\n";
 $message .= "Вид работ: " . ($work_type !== '' ? $work_type : 'Не указан') . "\n";
 $message .= "Подробнее: " . ($details !== '' ? $details : 'Нет') . "\n";
+$message .= "Согласие на обработку ПДн: да (152-ФЗ)\n";
 $message .= "----------------------------------------\n";
 $message .= "Дата: " . date('d.m.Y H:i') . "\n";
 
@@ -74,7 +80,7 @@ $sent = @mail($to, $subject, $message, $headers, '-fno-reply@gidrodel.ru');
 
 // Резервная запись заявки в закрытый файл-лог на сервере
 $log_line = sprintf(
-    "[%s] mail=%s | ip=%s | phone=%s | name=%s | work=%s | details=%s\n",
+    "[%s] mail=%s | consent=yes | ip=%s | phone=%s | name=%s | work=%s | details=%s\n",
     date('Y-m-d H:i:s'),
     $sent ? 'OK' : 'FAIL',
     $ip,
