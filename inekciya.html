@@ -174,12 +174,34 @@
                     <li>Используем только качественные, оригинальные материалы.</li>
                 </ul>
 
-                <div class="bg-brand-blue/10 border-l-4 border-brand-blue p-6 rounded-r-lg mt-12 text-center">
+                </div>
+<!-- ПРИМЕР ВЫПОЛНЕННОЙ РАБОТЫ -->
+<div class="mt-12">
+<h2 class="text-2xl font-bold text-gray-900 border-b pb-2 mb-6">Пример выполненной работы</h2>
+<div class="bg-gray-50 border border-gray-200 rounded-xl p-4 md:p-6">
+<div class="mb-4">
+<h3 class="text-lg md:text-xl font-bold text-gray-900">Заполнение пустот и гидроизоляция цокольного этажа частного дома</h3>
+<p class="text-sm text-gray-500 mt-1"><i class="fa-solid fa-location-dot text-brand-blue mr-2"></i>г. Горно-Алтайск · 3 фото</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+<button type="button" onclick="openCaseModal(0)" class="relative group h-48 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
+<img src="img/altai2.jpg" alt="Инъекционная гидроизоляция цокольного этажа в Горно-Алтайске" width="1600" height="1200" loading="lazy" class="w-full h-full object-cover">
+</button>
+<button type="button" onclick="openCaseModal(1)" class="relative group h-48 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
+<img src="img/altai.jpg" alt="Заполнение пустот и инъектирование в Горно-Алтайске — фото 2" width="1600" height="1200" loading="lazy" class="w-full h-full object-cover">
+</button>
+<button type="button" onclick="openCaseModal(2)" class="relative group h-48 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
+<img src="img/altai1.jpg" alt="Заполнение пустот и инъектирование в Горно-Алтайске — фото 3" width="1600" height="1200" loading="lazy" class="w-full h-full object-cover">
+</button>
+</div>
+<p class="text-xs text-gray-500 mt-4">Нажмите на любое фото, чтобы открыть его крупно</p>
+</div>
+</div>
+<div class="bg-brand-blue/10 border-l-4 border-brand-blue p-6 rounded-r-lg mt-12 text-center">
                     <h3 class="font-bold text-brand-blue text-xl mb-2">Готовы обсудить ваш проект?</h3>
                     <p class="text-sm mb-4">Оставьте заявку, и наш инженер проконсультирует вас.</p>
                     <button type="button" onclick="openOrderModal()" class="inline-block bg-brand-blue text-white font-bold py-3 px-8 rounded hover:bg-blue-700 transition-colors">Оставить заявку</button>
                 </div>
-            </div>
         </div>
     </section>
 
@@ -216,7 +238,126 @@
 <p class="mt-1">Информация на сайте, включая цены, носит справочный характер и не является публичной офертой (ст. 437 ГК РФ).</p>
 </div>
 </footer>
-    <!-- КОМПАКТНОЕ ОКНО ЗАЯВКИ -->
+    <!-- МОДАЛЬНОЕ ОКНО ГАЛЕРЕИ РАБОТ -->
+<div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 md:p-6" onclick="if(event.target === this) closeCaseModal()">
+<div class="bg-gray-900 text-white rounded-xl max-w-4xl w-full overflow-hidden shadow-2xl border border-gray-700 flex flex-col max-h-[92vh]">
+<div class="flex items-start justify-between p-4 md:px-6 border-b border-gray-800">
+<div>
+<p id="case-modal-address" class="text-xs md:text-sm text-gray-400 mb-0.5"></p>
+<h3 id="case-modal-title" class="text-base md:text-xl font-bold leading-snug"></h3>
+</div>
+<button type="button" onclick="closeCaseModal()" class="text-gray-400 hover:text-white text-2xl leading-none p-1 ml-4" aria-label="Закрыть">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+<div class="relative bg-black flex items-center justify-center flex-1 min-h-[260px] md:min-h-[460px] max-h-[65vh] select-none overflow-hidden" id="case-modal-stage">
+<span id="case-modal-badge" class="hidden"></span>
+<span id="case-modal-counter" class="absolute top-3 right-3 md:top-4 md:right-4 z-10 bg-black/70 text-gray-200 text-xs px-2.5 py-1 rounded"></span>
+<button type="button" onclick="prevCasePhoto()" class="absolute left-2 md:left-4 z-10 w-10 h-10 md:w-11 md:h-11 rounded-full bg-black/60 hover:bg-brand-red text-white flex items-center justify-center transition-colors shadow-lg" aria-label="Предыдущее фото">
+<i class="fa-solid fa-chevron-left"></i>
+</button>
+<img id="case-modal-img" src="" alt="Фото объекта" class="max-h-[62vh] max-w-full w-auto h-auto object-contain transition-opacity duration-200">
+<button type="button" onclick="nextCasePhoto()" class="absolute right-2 md:right-4 z-10 w-10 h-10 md:w-11 md:h-11 rounded-full bg-black/60 hover:bg-brand-red text-white flex items-center justify-center transition-colors shadow-lg" aria-label="Следующее фото">
+<i class="fa-solid fa-chevron-right"></i>
+</button>
+</div>
+<div class="p-3 md:px-6 bg-gray-900 border-t border-gray-800">
+<div id="case-modal-thumbs" class="flex gap-2.5 overflow-x-auto pb-1 justify-start md:justify-center"></div>
+</div>
+</div>
+</div>
+<script>
+const caseProject = {
+title: "Заполнение пустот и гидроизоляция цокольного этажа частного дома",
+address: "г. Горно-Алтайск",
+photos: [{"src": "img/altai2.jpg", "type": ""}, {"src": "img/altai.jpg", "type": ""}, {"src": "img/altai1.jpg", "type": ""}]
+};
+let casePhotoIdx = 0;
+function openCaseModal(idx) {
+casePhotoIdx = idx || 0;
+document.getElementById('case-modal-title').textContent = caseProject.title;
+document.getElementById('case-modal-address').textContent = caseProject.address;
+const modal = document.getElementById('case-modal');
+modal.classList.remove('hidden');
+modal.classList.add('flex');
+document.body.style.overflow = 'hidden';
+renderCaseThumbs();
+updateCasePhoto();
+}
+function closeCaseModal() {
+const modal = document.getElementById('case-modal');
+modal.classList.add('hidden');
+modal.classList.remove('flex');
+document.body.style.overflow = '';
+}
+function renderCaseThumbs() {
+const container = document.getElementById('case-modal-thumbs');
+container.innerHTML = '';
+caseProject.photos.forEach((p, idx) => {
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.onclick = () => { casePhotoIdx = idx; updateCasePhoto(); };
+btn.className = 'relative flex-shrink-0 w-16 h-12 md:w-20 md:h-14 rounded overflow-hidden border-2 transition-all focus:outline-none';
+const badgeColor = p.type === 'do' ? 'bg-red-600' : 'bg-emerald-600';
+const badgeText = p.type === 'do' ? 'ДО' : 'ПОСЛЕ';
+const badgeHtml = (p.type === 'do' || p.type === 'po') ? `<span class="absolute bottom-0.5 left-0.5 ${badgeColor} text-white text-[9px] font-bold px-1 rounded">${badgeText}</span>` : '';
+btn.innerHTML = `<img src="${p.src}" class="w-full h-full object-cover" alt="${caseProject.title}">${badgeHtml}`;
+container.appendChild(btn);
+});
+}
+function updateCasePhoto() {
+const photo = caseProject.photos[casePhotoIdx];
+document.getElementById('case-modal-img').src = photo.src;
+document.getElementById('case-modal-counter').textContent = `${casePhotoIdx + 1} / ${caseProject.photos.length}`;
+const badgeEl = document.getElementById('case-modal-badge');
+if (photo.type === 'do') {
+badgeEl.textContent = 'ДО ПРОВЕДЕНИЯ РАБОТ';
+badgeEl.className = 'absolute top-3 left-3 md:top-4 md:left-4 z-10 text-xs md:text-sm font-bold px-3 py-1.5 rounded-md shadow-lg uppercase tracking-wide bg-red-600 text-white';
+} else if (photo.type === 'po') {
+badgeEl.textContent = 'ПОСЛЕ ПРОВЕДЕНИЯ РАБОТ';
+badgeEl.className = 'absolute top-3 left-3 md:top-4 md:left-4 z-10 text-xs md:text-sm font-bold px-3 py-1.5 rounded-md shadow-lg uppercase tracking-wide bg-emerald-600 text-white';
+} else {
+badgeEl.className = 'hidden';
+}
+const thumbs = document.getElementById('case-modal-thumbs').children;
+for (let i = 0; i < thumbs.length; i++) {
+if (i === casePhotoIdx) {
+thumbs[i].classList.add('border-brand-red', 'opacity-100', 'scale-105');
+thumbs[i].classList.remove('border-transparent', 'opacity-50');
+} else {
+thumbs[i].classList.remove('border-brand-red', 'opacity-100', 'scale-105');
+thumbs[i].classList.add('border-transparent', 'opacity-50');
+}
+}
+}
+function prevCasePhoto() {
+casePhotoIdx = (casePhotoIdx - 1 + caseProject.photos.length) % caseProject.photos.length;
+updateCasePhoto();
+}
+function nextCasePhoto() {
+casePhotoIdx = (casePhotoIdx + 1) % caseProject.photos.length;
+updateCasePhoto();
+}
+document.addEventListener('keydown', function(e) {
+const modal = document.getElementById('case-modal');
+if (!modal || modal.classList.contains('hidden')) return;
+if (e.key === 'Escape') closeCaseModal();
+if (e.key === 'ArrowLeft') prevCasePhoto();
+if (e.key === 'ArrowRight') nextCasePhoto();
+});
+let caseTouchStartX = 0;
+document.getElementById('case-modal-stage').addEventListener('touchstart', function(e) {
+caseTouchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+document.getElementById('case-modal-stage').addEventListener('touchend', function(e) {
+const diff = e.changedTouches[0].screenX - caseTouchStartX;
+if (Math.abs(diff) > 40) {
+if (diff > 0) prevCasePhoto();
+else nextCasePhoto();
+}
+}, { passive: true });
+</script>
+<!-- КОМПАКТНОЕ ОКНО ЗАЯВКИ -->
     <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="if(event.target === this) closeOrderModal()">
         <div class="bg-white rounded-xl max-w-md w-full p-6 md:p-8 shadow-2xl relative">
             <button type="button" onclick="closeOrderModal()" aria-label="Закрыть окно" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl leading-none p-1">
