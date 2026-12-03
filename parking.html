@@ -396,15 +396,11 @@ else nextCasePhoto();
     </script>
     <!-- ПЛАВАЮЩАЯ КНОПКА СВЯЗИ -->
     <div id="contact-fab" class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
-        <div id="fab-max-toast" class="hidden bg-gray-900 text-white text-xs px-3 py-2 rounded-lg shadow-lg max-w-[240px] text-right">
-            Для чата в MAX найдите номер:<br><strong class="text-sky-200">+7 911 924-60-44</strong> <span id="fab-max-copied"></span>
-        </div>
         <div id="fab-menu" class="hidden flex-col items-end gap-2.5">
-            <!-- Если получите персональную ссылку вида https://max.ru/u/..., замените button обратно на <a href="..."> -->
-            <button type="button" onclick="handleMaxClick(event)" aria-label="Написать в MAX по номеру +7 911 924-60-44" title="MAX: +7 911 924-60-44" class="flex items-center gap-2.5 bg-white text-gray-800 border border-gray-200 pl-3.5 pr-1.5 py-1.5 rounded-full shadow-lg hover:shadow-xl transition-all">
-                <span class="text-xs font-semibold">MAX</span>
-                <span class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-xs">MAX</span>
-            </button>
+<a href="https://max.ru/u/f9LHodD0cOLRFUbzWxc8md69mwJaHfV9IclzCBEFTkbaT9Ma5wDg2_GxPy8" target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX" class="flex items-center gap-2.5 bg-white text-gray-800 border border-gray-200 pl-3.5 pr-1.5 py-1.5 rounded-full shadow-lg hover:shadow-xl transition-all">
+<span class="text-xs font-semibold">MAX</span>
+<span class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-xs">MAX</span>
+</a>
             <a href="https://t.me/+79643421207" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram +7 964 342-12-07" class="flex items-center gap-2.5 bg-white text-gray-800 border border-gray-200 pl-3.5 pr-1.5 py-1.5 rounded-full shadow-lg hover:shadow-xl transition-all">
                 <span class="text-xs font-semibold">Telegram</span>
                 <span class="w-10 h-10 rounded-full bg-sky-500 text-white flex items-center justify-center text-lg"><svg class="ic" viewBox="0 0 496 512" fill="currentColor" aria-hidden="true"><path d="M248 8C111 8 0 119 0 256S111 504 248 504 496 393 496 256 385 8 248 8zM363 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5q-3.3 .7-104.6 69.1-14.8 10.2-26.9 9.9c-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3q.8-6.7 18.5-13.7 108.4-47.2 144.6-62.3c68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9a10.5 10.5 0 0 1 3.5 6.7A43.8 43.8 0 0 1 363 176.7z"/></svg></span>
@@ -420,45 +416,27 @@ else nextCasePhoto();
         </button>
     </div>
     <script>
-        let maxToastTimer = null;
-        function handleMaxClick(e) {
-            e.preventDefault();
-            const toast = document.getElementById('fab-max-toast');
-            const copied = document.getElementById('fab-max-copied');
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText('+79119246044').then(() => {
-                    copied.textContent = '(скопирован)';
-                }).catch(() => { copied.textContent = ''; });
-            }
-            toast.classList.remove('hidden');
-            clearTimeout(maxToastTimer);
-            maxToastTimer = setTimeout(() => toast.classList.add('hidden'), 4500);
-        }
-        function toggleContactFab(forceClose) {
-            const menu = document.getElementById('fab-menu');
-            const btn = document.getElementById('fab-toggle');
-            const iconOpen = document.getElementById('fab-icon-open');
-            const iconClose = document.getElementById('fab-icon-close');
-            const isOpen = menu.classList.contains('flex');
-            const shouldOpen = forceClose ? false : !isOpen;
-            menu.classList.toggle('hidden', !shouldOpen);
-            menu.classList.toggle('flex', shouldOpen);
-            iconOpen.classList.toggle('hidden', shouldOpen);
-            iconClose.classList.toggle('hidden', !shouldOpen);
-            btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
-            if (!shouldOpen) {
-                const toast = document.getElementById('fab-max-toast');
-                if (toast) toast.classList.add('hidden');
-            }
-        }
-        document.addEventListener('click', function(e) {
-            const fab = document.getElementById('contact-fab');
-            if (fab && !fab.contains(e.target)) toggleContactFab(true);
-        });
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') toggleContactFab(true);
-        });
-    </script>
+function toggleContactFab(forceClose) {
+const menu = document.getElementById('fab-menu');
+const btn = document.getElementById('fab-toggle');
+const iconOpen = document.getElementById('fab-icon-open');
+const iconClose = document.getElementById('fab-icon-close');
+const isOpen = menu.classList.contains('flex');
+const shouldOpen = forceClose ? false : !isOpen;
+menu.classList.toggle('hidden', !shouldOpen);
+menu.classList.toggle('flex', shouldOpen);
+iconOpen.classList.toggle('hidden', shouldOpen);
+iconClose.classList.toggle('hidden', !shouldOpen);
+btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+}
+document.addEventListener('click', function(e) {
+const fab = document.getElementById('contact-fab');
+if (fab && !fab.contains(e.target)) toggleContactFab(true);
+});
+document.addEventListener('keydown', function(e) {
+if (e.key === 'Escape') toggleContactFab(true);
+});
+</script>
 <!-- Скрипт для мобильного меню -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
