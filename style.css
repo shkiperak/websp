@@ -74,8 +74,21 @@ html {
     text-decoration: underline;
 }
 
+/* Встроенные SVG-иконки (вместо FontAwesome) */
+.ic {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
+}
+.ic.hidden {
+    display: none;
+}
+
 /* Кнопки «Подробнее» в карточках услуг (#s3): заливка фирменным синим при наведении */
-.service-more-btn i {
+.service-more-btn i,
+.service-more-btn svg {
     transition: color 0.15s;
 }
 .service-more-btn:hover {
@@ -83,7 +96,8 @@ html {
     border-color: #0073ad;
     color: #ffffff;
 }
-.service-more-btn:hover i {
+.service-more-btn:hover i,
+.service-more-btn:hover svg {
     color: #ffffff;
 }
 
