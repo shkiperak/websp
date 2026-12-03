@@ -20,24 +20,34 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <link rel="stylesheet" href="tailwind.min.css">
+    <link rel="preload" as="image" href="img/parking.webp" fetchpriority="high">
+<link rel="stylesheet" href="tailwind.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="font-sans text-gray-800 bg-white">
-<!-- Yandex.Metrika counter -->
+<!-- Yandex.Metrika counter (отложенный запуск для PageSpeed) -->
 <script type="text/javascript">
-   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-   m[i].l=1*new Date();
-   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-
-   ym(87441278, "init", {
-        clickmap:true,
-        trackLinks:true,
-        accurateTrackBounce:true,
-        webvisor:true
-   });
+   (function(w,d){
+     w.ym=w.ym||function(){(w.ym.a=w.ym.a||[]).push(arguments);};
+     w.ym.l=1*new Date();
+     w.ym(87441278,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+     var loaded=false;
+     function loadYM(){
+       if(loaded)return;
+       loaded=true;
+       ['scroll','touchstart','mousemove','keydown','click'].forEach(function(ev){
+         w.removeEventListener(ev,loadYM);
+       });
+       var s=d.createElement('script');
+       s.async=1;
+       s.src='https://mc.yandex.ru/metrika/tag.js';
+       d.head.appendChild(s);
+     }
+     ['scroll','touchstart','mousemove','keydown','click'].forEach(function(ev){
+       w.addEventListener(ev,loadYM,{once:true,passive:true});
+     });
+     setTimeout(loadYM,3000);
+   })(window,document);
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/87441278" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
@@ -108,7 +118,7 @@
 
     <!-- ЗАГОЛОВОК СТРАНИЦЫ -->
     <section class="bg-gray-900 text-white py-16 md:py-24 relative overflow-hidden">
-        <img src="img/parking.jpg" alt="Гидроизоляция подземного паркинга" fetchpriority="high" width="1920" height="2560" class="absolute inset-0 w-full h-full object-cover opacity-30">
+        <img src="img/parking.webp" alt="Гидроизоляция подземного паркинга" fetchpriority="high" width="960" height="1280" class="absolute inset-0 w-full h-full object-cover opacity-30">
         <div class="relative z-10 max-w-7xl mx-auto px-4">
             <h1 class="text-3xl md:text-5xl font-bold mb-4">Гидроизоляция паркинга в СПб и ЛО</h1>
             <p class="text-lg md:text-xl text-gray-300 max-w-2xl">К сложным инженерно-техническим сооружениям, возводимым преимущественно под землей относятся паркинги. Гидроизоляция предполагает необходимость учитывать ряд факторов, позволяющих избежать проблем в будущем.</p>
@@ -124,7 +134,7 @@
         <div class="max-w-4xl mx-auto px-4">
             <div class="prose max-w-none text-gray-700 leading-relaxed space-y-8">
 
-                <img src="img/parking.jpg" alt="Гидроизоляция паркинга" width="1920" height="2560" loading="lazy" class="w-full rounded-lg shadow-md mb-8">
+                <img src="img/parking.webp" alt="Гидроизоляция паркинга" width="960" height="1280" loading="lazy" class="w-full rounded-lg shadow-md mb-8">
 
                 <h2 class="text-2xl font-bold text-gray-900 border-b pb-2">Описание</h2>
                 <p>Гидроизоляция паркинга – это критически важный этап строительства, от которого зависит долговечность и безопасность всего сооружения. Правильно подобранные материалы не только предотвращают проникновение воды, но и обеспечивают комфортные условия эксплуатации на долгие годы.</p>
@@ -154,31 +164,31 @@
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
 <button type="button" onclick="openCaseModal(0)" class="relative group h-48 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
-<img src="img/parkdo.jpg" alt="Паркинг на ул. Новгородская — инъектирование лотка до завершения работ" width="960" height="1280" loading="lazy" class="w-full h-full object-cover">
+<img src="img/parkdo.webp" alt="Паркинг на ул. Новгородская — инъектирование лотка до завершения работ" width="960" height="1280" loading="lazy" class="w-full h-full object-cover">
 <span class="absolute top-3 left-3 z-10 bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow uppercase tracking-wide">ДО</span>
 </button>
 <button type="button" onclick="openCaseModal(1)" class="relative group h-48 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
-<img src="img/parkda1.jpg" alt="Паркинг на ул. Новгородская — состояние дренажного лотка до работ" width="960" height="1280" loading="lazy" class="w-full h-full object-cover">
+<img src="img/parkda1.webp" alt="Паркинг на ул. Новгородская — состояние дренажного лотка до работ" width="960" height="1280" loading="lazy" class="w-full h-full object-cover">
 <span class="absolute top-3 left-3 z-10 bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow uppercase tracking-wide">ДО</span>
 </button>
 <button type="button" onclick="openCaseModal(2)" class="relative group h-48 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
-<img src="img/parkdo2.jpg" alt="Паркинг на ул. Новгородская — деформационный шов и примыкание до работ" width="1280" height="964" loading="lazy" class="w-full h-full object-cover">
+<img src="img/parkdo2.webp" alt="Паркинг на ул. Новгородская — деформационный шов и примыкание до работ" width="1280" height="964" loading="lazy" class="w-full h-full object-cover">
 <span class="absolute top-3 left-3 z-10 bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow uppercase tracking-wide">ДО</span>
 </button>
 <button type="button" onclick="openCaseModal(3)" class="relative group h-48 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
-<img src="img/parkpo.jpg" alt="Паркинг на ул. Новгородская — лоток после гидроизоляции" width="960" height="1280" loading="lazy" class="w-full h-full object-cover">
+<img src="img/parkpo.webp" alt="Паркинг на ул. Новгородская — лоток после гидроизоляции" width="960" height="1280" loading="lazy" class="w-full h-full object-cover">
 <span class="absolute top-3 left-3 z-10 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow uppercase tracking-wide">ПОСЛЕ</span>
 </button>
 <button type="button" onclick="openCaseModal(4)" class="relative group h-48 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
-<img src="img/parkpo1.jpg" alt="Паркинг на ул. Новгородская — общий вид после работ" width="960" height="1280" loading="lazy" class="w-full h-full object-cover">
+<img src="img/parkpo1.webp" alt="Паркинг на ул. Новгородская — общий вид после работ" width="960" height="1280" loading="lazy" class="w-full h-full object-cover">
 <span class="absolute top-3 left-3 z-10 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow uppercase tracking-wide">ПОСЛЕ</span>
 </button>
 <button type="button" onclick="openCaseModal(5)" class="relative group h-48 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
-<img src="img/parkpo2.jpg" alt="Паркинг на ул. Новгородская — герметизация примыкания пол-стена после работ" width="960" height="1280" loading="lazy" class="w-full h-full object-cover">
+<img src="img/parkpo2.webp" alt="Паркинг на ул. Новгородская — герметизация примыкания пол-стена после работ" width="960" height="1280" loading="lazy" class="w-full h-full object-cover">
 <span class="absolute top-3 left-3 z-10 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow uppercase tracking-wide">ПОСЛЕ</span>
 </button>
 <button type="button" onclick="openCaseModal(6)" class="relative group h-48 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
-<img src="img/parkpo3.jpg" alt="Паркинг на ул. Новгородская — обработанный стык после работ" width="960" height="1280" loading="lazy" class="w-full h-full object-cover">
+<img src="img/parkpo3.webp" alt="Паркинг на ул. Новгородская — обработанный стык после работ" width="960" height="1280" loading="lazy" class="w-full h-full object-cover">
 <span class="absolute top-3 left-3 z-10 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow uppercase tracking-wide">ПОСЛЕ</span>
 </button>
 </div>
@@ -258,7 +268,7 @@
 const caseProject = {
 title: "Гидроизоляция подземного паркинга",
 address: "г. Санкт-Петербург, ул. Новгородская",
-photos: [{"src": "img/parkdo.jpg", "type": "do"}, {"src": "img/parkda1.jpg", "type": "do"}, {"src": "img/parkdo2.jpg", "type": "do"}, {"src": "img/parkpo.jpg", "type": "po"}, {"src": "img/parkpo1.jpg", "type": "po"}, {"src": "img/parkpo2.jpg", "type": "po"}, {"src": "img/parkpo3.jpg", "type": "po"}]
+photos: [{"src": "img/parkdo.webp", "type": "do"}, {"src": "img/parkda1.webp", "type": "do"}, {"src": "img/parkdo2.webp", "type": "do"}, {"src": "img/parkpo.webp", "type": "po"}, {"src": "img/parkpo1.webp", "type": "po"}, {"src": "img/parkpo2.webp", "type": "po"}, {"src": "img/parkpo3.webp", "type": "po"}]
 };
 let casePhotoIdx = 0;
 function openCaseModal(idx) {

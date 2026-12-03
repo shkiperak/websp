@@ -20,24 +20,34 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+<link rel="preload" as="image" href="img/fundament1.webp" fetchpriority="high">
 <link rel="stylesheet" href="tailwind.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="font-sans text-gray-800 bg-white">
-<!-- Yandex.Metrika counter -->
+<!-- Yandex.Metrika counter (отложенный запуск для PageSpeed) -->
 <script type="text/javascript">
-   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-   m[i].l=1*new Date();
-   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-
-   ym(87441278, "init", {
-        clickmap:true,
-        trackLinks:true,
-        accurateTrackBounce:true,
-        webvisor:true
-   });
+   (function(w,d){
+     w.ym=w.ym||function(){(w.ym.a=w.ym.a||[]).push(arguments);};
+     w.ym.l=1*new Date();
+     w.ym(87441278,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+     var loaded=false;
+     function loadYM(){
+       if(loaded)return;
+       loaded=true;
+       ['scroll','touchstart','mousemove','keydown','click'].forEach(function(ev){
+         w.removeEventListener(ev,loadYM);
+       });
+       var s=d.createElement('script');
+       s.async=1;
+       s.src='https://mc.yandex.ru/metrika/tag.js';
+       d.head.appendChild(s);
+     }
+     ['scroll','touchstart','mousemove','keydown','click'].forEach(function(ev){
+       w.addEventListener(ev,loadYM,{once:true,passive:true});
+     });
+     setTimeout(loadYM,3000);
+   })(window,document);
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/87441278" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
@@ -106,7 +116,7 @@
 </div>
 <!-- ЗАГОЛОВОК СТРАНИЦЫ -->
 <section class="bg-gray-900 text-white py-16 md:py-24 relative overflow-hidden">
-<img src="img/fundament1.jpg" alt="Гидроизоляция фундамента в Санкт-Петербурге" fetchpriority="high" width="960" height="1280" class="absolute inset-0 w-full h-full object-cover opacity-30">
+<img src="img/fundament1.webp" alt="Гидроизоляция фундамента в Санкт-Петербурге" fetchpriority="high" width="960" height="1280" class="absolute inset-0 w-full h-full object-cover opacity-30">
 <div class="relative z-10 max-w-7xl mx-auto px-4">
 <h1 class="text-3xl md:text-5xl font-bold mb-4">Гидроизоляция фундамента в СПб и ЛО</h1>
 <p class="text-lg md:text-xl text-gray-300 max-w-2xl">Защищаем фундамент от грунтовых и талых вод, сырости и разрушения бетона. Продлеваем срок службы дома в целом.</p>
@@ -120,7 +130,7 @@
 <section class="py-16">
 <div class="max-w-4xl mx-auto px-4">
 <div class="prose max-w-none text-gray-700 leading-relaxed space-y-8">
-<img src="img/fundament1.jpg" alt="Гидроизоляция фундамента" width="960" height="1280" loading="lazy" class="w-full rounded-lg shadow-md mb-8">
+<img src="img/fundament1.webp" alt="Гидроизоляция фундамента" width="960" height="1280" loading="lazy" class="w-full rounded-lg shadow-md mb-8">
 <h2 class="text-2xl font-bold text-gray-900 border-b pb-2">Описание</h2>
 <p>Гидроизоляция фундамента — это один из важнейших этапов обеспечения устойчивости и долговечности здания. Она повышает прочность и надежность конструкции, защищает от промерзания, негативного воздействия осадков, грунтовых вод и перепадов температур. Предотвращает растрескивание фундамента, появление плесени и грибка, протечки в подвалах и цокольных этажах, что увеличивает эксплуатационные сроки дома в целом.</p>
 <h2 class="text-2xl font-bold text-gray-900 border-b pb-2 mt-12">Основные виды гидроизоляции фундамента</h2>

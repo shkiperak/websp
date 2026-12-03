@@ -20,24 +20,34 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+<link rel="preload" as="image" href="img/podval.webp" fetchpriority="high">
 <link rel="stylesheet" href="tailwind.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="font-sans text-gray-800 bg-white">
-<!-- Yandex.Metrika counter -->
+<!-- Yandex.Metrika counter (отложенный запуск для PageSpeed) -->
 <script type="text/javascript">
-   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-   m[i].l=1*new Date();
-   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-
-   ym(87441278, "init", {
-        clickmap:true,
-        trackLinks:true,
-        accurateTrackBounce:true,
-        webvisor:true
-   });
+   (function(w,d){
+     w.ym=w.ym||function(){(w.ym.a=w.ym.a||[]).push(arguments);};
+     w.ym.l=1*new Date();
+     w.ym(87441278,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+     var loaded=false;
+     function loadYM(){
+       if(loaded)return;
+       loaded=true;
+       ['scroll','touchstart','mousemove','keydown','click'].forEach(function(ev){
+         w.removeEventListener(ev,loadYM);
+       });
+       var s=d.createElement('script');
+       s.async=1;
+       s.src='https://mc.yandex.ru/metrika/tag.js';
+       d.head.appendChild(s);
+     }
+     ['scroll','touchstart','mousemove','keydown','click'].forEach(function(ev){
+       w.addEventListener(ev,loadYM,{once:true,passive:true});
+     });
+     setTimeout(loadYM,3000);
+   })(window,document);
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/87441278" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
@@ -106,7 +116,7 @@
 </div>
 <!-- ЗАГОЛОВОК СТРАНИЦЫ -->
 <section class="bg-gray-900 text-white py-16 md:py-24 relative overflow-hidden">
-<img src="img/podval.jpg" alt="Гидроизоляция подвала изнутри" fetchpriority="high" width="659" height="500" class="absolute inset-0 w-full h-full object-cover opacity-30">
+<img src="img/podval.webp" alt="Гидроизоляция подвала изнутри" fetchpriority="high" width="659" height="500" class="absolute inset-0 w-full h-full object-cover opacity-30">
 <div class="relative z-10 max-w-7xl mx-auto px-4">
 <h1 class="text-3xl md:text-5xl font-bold mb-4">Гидроизоляция подвала в СПб и ЛО</h1>
 <p class="text-lg md:text-xl text-gray-300 max-w-2xl">Останавливаем протечки грунтовых и талых вод, убираем сырость и грибок в бетонных и кирпичных подвалах СПб и Ленобласти. Работаем изнутри — без раскопки фундамента.</p>
@@ -120,7 +130,7 @@
 <section class="py-16">
 <div class="max-w-4xl mx-auto px-4">
 <div class="prose max-w-none text-gray-700 leading-relaxed space-y-8">
-<img src="img/podval.jpg" alt="Гидроизоляция подвала" width="659" height="500" loading="lazy" class="w-full rounded-lg shadow-md mb-8">
+<img src="img/podval.webp" alt="Гидроизоляция подвала" width="659" height="500" loading="lazy" class="w-full rounded-lg shadow-md mb-8">
 <h2 class="text-2xl font-bold text-gray-900 border-b pb-2">Почему в подвале появляется вода и как мы решаем эту проблему</h2>
 <p>Если после зимы или затяжных дождей в подвале стоит вода, сыреют углы, отслаивается штукатурка и появился запах плесени — попытки «просто замазать» мокрую стену обычной мастикой или жидким стеклом почти никогда не работают. Вода под давлением все равно оторвет такое покрытие или найдет выход рядом.</p>
 <p>Мы специализируемся именно на защите от воды и устранении протечек в бетонных, блочных и кирпичных подвалах — от старого фонда в центре Петербурга до частных домов в Ленобласти. Определяем причину появления воды: через холодный шов, стык пола и стены, трещину, ввод трубы, фильтрует бетон и т.д. И только после этого подбираем технологию, которая действительно остановит воду. Не лечим симптомы, а именно устраняем причину появления воды.</p>
@@ -157,23 +167,23 @@
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
 <button type="button" onclick="openCaseModal(0)" class="relative group h-48 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
-<img src="img/shahmatdo.jpg" alt="Подвал в Петергофе на ул. Шахматова 14 — до работ" width="1600" height="1200" loading="lazy" class="w-full h-full object-cover">
+<img src="img/shahmatdo.webp" alt="Подвал в Петергофе на ул. Шахматова 14 — до работ" width="1400" height="1050" loading="lazy" class="w-full h-full object-cover">
 <span class="absolute top-3 left-3 z-10 bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow uppercase tracking-wide">ДО</span>
 </button>
 <button type="button" onclick="openCaseModal(1)" class="relative group h-48 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
-<img src="img/shahmatdo1.jpg" alt="Подвал в Петергофе на ул. Шахматова 14 — протечки до работ" width="1600" height="1200" loading="lazy" class="w-full h-full object-cover">
+<img src="img/shahmatdo1.webp" alt="Подвал в Петергофе на ул. Шахматова 14 — протечки до работ" width="1400" height="1050" loading="lazy" class="w-full h-full object-cover">
 <span class="absolute top-3 left-3 z-10 bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow uppercase tracking-wide">ДО</span>
 </button>
 <button type="button" onclick="openCaseModal(2)" class="relative group h-48 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
-<img src="img/shahmatpo.jpg" alt="Подвал в Петергофе на ул. Шахматова 14 — после гидроизоляции" width="1600" height="1200" loading="lazy" class="w-full h-full object-cover">
+<img src="img/shahmatpo.webp" alt="Подвал в Петергофе на ул. Шахматова 14 — после гидроизоляции" width="1400" height="1050" loading="lazy" class="w-full h-full object-cover">
 <span class="absolute top-3 left-3 z-10 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow uppercase tracking-wide">ПОСЛЕ</span>
 </button>
 <button type="button" onclick="openCaseModal(3)" class="relative group h-48 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
-<img src="img/shahmatpo1.jpg" alt="Подвал в Петергофе на ул. Шахматова 14 — стены после работ" width="1600" height="1200" loading="lazy" class="w-full h-full object-cover">
+<img src="img/shahmatpo1.webp" alt="Подвал в Петергофе на ул. Шахматова 14 — стены после работ" width="1400" height="1050" loading="lazy" class="w-full h-full object-cover">
 <span class="absolute top-3 left-3 z-10 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow uppercase tracking-wide">ПОСЛЕ</span>
 </button>
 <button type="button" onclick="openCaseModal(4)" class="relative group h-48 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
-<img src="img/shahmatpo2.jpg" alt="Подвал в Петергофе на ул. Шахматова 14 — итоговый результат" width="1600" height="1122" loading="lazy" class="w-full h-full object-cover">
+<img src="img/shahmatpo2.webp" alt="Подвал в Петергофе на ул. Шахматова 14 — итоговый результат" width="1400" height="982" loading="lazy" class="w-full h-full object-cover">
 <span class="absolute top-3 left-3 z-10 bg-emerald-600 text-white text-xs font-bold px-2.5 py-1 rounded shadow uppercase tracking-wide">ПОСЛЕ</span>
 </button>
 </div>
@@ -252,7 +262,7 @@
 const caseProject = {
 title: "Гидроизоляция подвала здания",
 address: "г. Петергоф, ул. Шахматова, д. 14",
-photos: [{"src": "img/shahmatdo.jpg", "type": "do"}, {"src": "img/shahmatdo1.jpg", "type": "do"}, {"src": "img/shahmatpo.jpg", "type": "po"}, {"src": "img/shahmatpo1.jpg", "type": "po"}, {"src": "img/shahmatpo2.jpg", "type": "po"}]
+photos: [{"src": "img/shahmatdo.webp", "type": "do"}, {"src": "img/shahmatdo1.webp", "type": "do"}, {"src": "img/shahmatpo.webp", "type": "po"}, {"src": "img/shahmatpo1.webp", "type": "po"}, {"src": "img/shahmatpo2.webp", "type": "po"}]
 };
 let casePhotoIdx = 0;
 function openCaseModal(idx) {

@@ -17,20 +17,29 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="font-sans text-gray-800 bg-white">
-<!-- Yandex.Metrika counter -->
+<!-- Yandex.Metrika counter (отложенный запуск для PageSpeed) -->
 <script type="text/javascript">
-   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-   m[i].l=1*new Date();
-   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-
-   ym(87441278, "init", {
-        clickmap:true,
-        trackLinks:true,
-        accurateTrackBounce:true,
-        webvisor:true
-   });
+   (function(w,d){
+     w.ym=w.ym||function(){(w.ym.a=w.ym.a||[]).push(arguments);};
+     w.ym.l=1*new Date();
+     w.ym(87441278,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+     var loaded=false;
+     function loadYM(){
+       if(loaded)return;
+       loaded=true;
+       ['scroll','touchstart','mousemove','keydown','click'].forEach(function(ev){
+         w.removeEventListener(ev,loadYM);
+       });
+       var s=d.createElement('script');
+       s.async=1;
+       s.src='https://mc.yandex.ru/metrika/tag.js';
+       d.head.appendChild(s);
+     }
+     ['scroll','touchstart','mousemove','keydown','click'].forEach(function(ev){
+       w.addEventListener(ev,loadYM,{once:true,passive:true});
+     });
+     setTimeout(loadYM,3000);
+   })(window,document);
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/87441278" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
