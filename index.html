@@ -38,6 +38,7 @@
   "telephone": "+78129246044",
   "email": "gidrodel2366@yandex.ru",
   "priceRange": "от 1 500 ₽/пог.м",
+  "openingHours": "Mo-Fr 09:00-18:00",
   "address": {
     "@type": "PostalAddress",
     "postalCode": "198188",
@@ -119,15 +120,17 @@
 <a href="./"><img src="img/imglogo.png" alt="ГидроДел" width="825" height="157" class="h-8 w-auto bg-white p-1 rounded"></a>
 <a href="tel:+78129246044" class="text-sm font-bold"><i class="fa-solid fa-phone mr-1"></i> +7 812 924-60-44</a>
 </div>
-<nav class="flex flex-col gap-6 text-xl font-light">
+<nav class="flex flex-col gap-4 text-lg font-light">
 <a href="./" class="hover:font-bold transition-all">Главная</a>
 <a href="#s2" class="hover:font-bold transition-all">Заказать услугу</a>
-<a href="#s3" class="hover:font-bold transition-all">Услуги</a>
-<a href="#s6" class="hover:font-bold transition-all">Партнеры</a>
 <a href="#s7" class="hover:font-bold transition-all">Наши работы</a>
 <a href="#s8" class="hover:font-bold transition-all">Отзывы</a>
 <a href="#contacts" class="hover:font-bold transition-all">Контакты</a>
-<a href="inekciya.html" class="hover:font-bold transition-all mt-4 border-t border-white/30 pt-4">Инъекция</a>
+<a href="podval.html" class="hover:font-bold transition-all mt-4 border-t border-white/30 pt-4">Гидроизоляция подвала</a>
+<a href="fundament.html" class="hover:font-bold transition-all">Гидроизоляция фундамента</a>
+<a href="parking.html" class="hover:font-bold transition-all">Гидроизоляция паркинга</a>
+<a href="basseyn.html" class="hover:font-bold transition-all">Гидроизоляция бассейна</a>
+<a href="inekciya.html" class="hover:font-bold transition-all">Инъекция</a>
 </nav>
 </div>
 <!-- s1: ГЛАВНЫЙ ЭКРАН (Слайдер) -->
@@ -516,6 +519,7 @@
 <i class="fa-solid fa-location-dot mr-2 mt-1"></i>
 <span>198188, г. Санкт-Петербург, вн. тер. г. муниципальный округ Автово, пр-кт Стачек, д. 72, литера А, помещ. 1-Н, помещ. 547.</span>
 </p>
+<p class="text-gray-400 text-sm mb-2"><i class="fa-solid fa-clock mr-2"></i> Пн–Пт: 09:00–18:00</p>
 <p class="text-gray-400 text-sm mb-2"><i class="fa-solid fa-phone mr-2"></i> <a href="tel:+78129246044" class="hover:text-white">+7 812 924-60-44</a></p>
 <p class="text-gray-400 text-sm"><i class="fa-solid fa-envelope mr-2"></i> <a href="mailto:gidrodel2366@yandex.ru" class="hover:text-white">gidrodel2366@yandex.ru</a></p>
 </div>
@@ -525,6 +529,7 @@
 <li><a href="./" class="hover:text-white">Главная</a></li>
 <li><a href="#s3" class="hover:text-white">Услуги</a></li>
 <li><a href="#s7" class="hover:text-white">Наши работы</a></li>
+<li><a href="#s8" class="hover:text-white">Отзывы</a></li>
 <li><a href="privacy.html" class="hover:text-white">Политика конфиденциальности</a></li>
 </ul>
 </div>
@@ -739,6 +744,7 @@ document.addEventListener('DOMContentLoaded', function() {
 const menuBtn = document.getElementById('mobile-menu-btn');
 const mobileMenu = document.getElementById('mobile-menu');
 const closeBtn = document.getElementById('close-menu-btn');
+if (!menuBtn || !mobileMenu || !closeBtn) return;
 function openMenu() {
 mobileMenu.classList.remove('hidden');
 mobileMenu.classList.add('flex');
@@ -751,9 +757,9 @@ document.body.style.overflow = '';
 }
 menuBtn.addEventListener('click', openMenu);
 closeBtn.addEventListener('click', closeMenu);
-const mobileLinks = mobileMenu.querySelectorAll('a');
-mobileLinks.forEach(link => {
-link.addEventListener('click', closeMenu);
+mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', function(e) {
+if (e.key === 'Escape') closeMenu();
 });
 });
 </script>

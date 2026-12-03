@@ -43,29 +43,68 @@
 <!-- /Yandex.Metrika counter -->
 
     <!-- ШАПКА -->
-    <header class="bg-white border-b border-gray-200 hidden md:block">
-        <div class="max-w-7xl mx-auto px-4 py-2 flex justify-between items-center text-sm border-b border-gray-100">
-            <nav class="flex gap-4 text-gray-500">
-                <a href="./" class="hover:text-brand-blue">Главная</a>
-                <a href="inekciya.html" class="text-brand-blue font-bold">Инъекция</a>
-                <a href="./#s3" class="hover:text-brand-blue">Другие услуги</a>
-            </nav>
-            <div class="flex gap-6">
-                <a href="tel:+78129246044" class="font-bold hover:text-brand-blue"><i class="fa-solid fa-phone text-gray-400 mr-2"></i>+7 812 924-60-44</a>
-            </div>
-        </div>
-        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="./"><img src="img/imglogo.png" alt="ГидроДел" width="825" height="157" class="h-12 w-auto"></a>
-            <button type="button" onclick="openOrderModal()" class="bg-brand-blue hover:bg-blue-700 text-white font-bold py-2 px-6 rounded transition-colors">Сделать заказ</button>
-        </div>
-    </header>
-
-    <!-- Мобильная шапка -->
-    <header class="bg-white p-4 flex justify-between items-center md:hidden border-b border-gray-200 sticky top-0 z-50">
-        <a href="./" aria-label="Вернуться на главную" class="text-2xl text-brand-blue"><i class="fa-solid fa-arrow-left"></i></a>
-        <img src="img/imglogo.png" alt="ГидроДел" width="825" height="157" class="h-8 w-auto">
-        <a href="tel:+78129246044" aria-label="Позвонить +7 812 924-60-44" class="text-brand-blue text-xl"><i class="fa-solid fa-phone"></i></a>
-    </header>
+<header class="bg-white border-b border-gray-200 hidden md:block">
+<div class="max-w-7xl mx-auto px-4 py-2 flex justify-between items-center text-sm border-b border-gray-100">
+<nav class="flex gap-4 text-gray-500">
+<a href="./" class="hover:text-brand-blue">Главная</a>
+<a href="./#s3" class="hover:text-brand-blue">Услуги</a>
+<a href="./#s6" class="hover:text-brand-blue">Партнеры</a>
+<a href="./#s7" class="hover:text-brand-blue">Наши работы</a>
+<a href="./#s8" class="hover:text-brand-blue">Отзывы</a>
+<a href="#contacts" class="hover:text-brand-blue">Контакты</a>
+</nav>
+<div class="flex gap-6 items-center whitespace-nowrap">
+<a href="tel:+78129246044" class="font-bold hover:text-brand-blue"><i class="fa-solid fa-phone text-gray-400 mr-2"></i> +7 812 924-60-44</a>
+<a href="mailto:gidrodel2366@yandex.ru" class="font-bold text-gray-800 hover:text-brand-blue"><i class="fa-solid fa-envelope text-gray-400 mr-2"></i> gidrodel2366@yandex.ru</a>
+</div>
+</div>
+<!-- Нижняя часть шапки (Логотип + Меню + Кнопка) -->
+<div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center gap-4">
+<!-- Логотип -->
+<a href="./" class="flex-shrink-0"><img src="img/imglogo.png" alt="ГидроДел" width="825" height="157" class="h-10 w-auto"></a>
+<!-- Меню услуг -->
+<div class="flex items-center justify-center gap-2 lg:gap-4 flex-grow px-4">
+<a href="podval.html" class="hover:text-brand-blue hover:bg-gray-50 text-gray-800 text-[15px] font-semibold px-3 py-2 rounded-lg text-center leading-tight transition-colors">Гидроизоляция
+подвала</a>
+<a href="fundament.html" class="hover:text-brand-blue hover:bg-gray-50 text-gray-800 text-[15px] font-semibold px-3 py-2 rounded-lg text-center leading-tight transition-colors">Гидроизоляция
+фундамента</a>
+<a href="parking.html" class="hover:text-brand-blue hover:bg-gray-50 text-gray-800 text-[15px] font-semibold px-3 py-2 rounded-lg text-center leading-tight transition-colors">Гидроизоляция
+паркинга</a>
+<a href="basseyn.html" class="hover:text-brand-blue hover:bg-gray-50 text-gray-800 text-[15px] font-semibold px-3 py-2 rounded-lg text-center leading-tight transition-colors">Гидроизоляция
+бассейна</a>
+<a href="inekciya.html" aria-current="page" class="bg-brand-blue/10 text-brand-blue text-[15px] font-bold px-3 py-2 rounded-lg text-center leading-tight transition-colors">Инъекция</a>
+</div>
+<!-- Кнопка Сделать заказ -->
+<div class="flex-shrink-0">
+<button type="button" onclick="openOrderModal()" class="bg-brand-blue hover:bg-blue-700 text-white font-bold py-2 px-6 rounded transition-colors whitespace-nowrap">Сделать заказ</button>
+</div>
+</div>
+</header>
+<!-- Мобильная шапка -->
+<header class="bg-white p-4 flex justify-between items-center md:hidden border-b border-gray-200 sticky top-0 z-50">
+<button id="mobile-menu-btn" type="button" aria-label="Открыть меню" class="text-2xl text-brand-blue"><i class="fa-solid fa-bars"></i></button>
+<a href="./"><img src="img/imglogo.png" alt="ГидроДел" width="825" height="157" class="h-8 w-auto"></a>
+<a href="tel:+78129246044" aria-label="Позвонить +7 812 924-60-44" class="text-brand-blue text-xl"><i class="fa-solid fa-phone"></i></a>
+</header>
+<!-- ВЫПАДАЮЩЕЕ МОБИЛЬНОЕ МЕНЮ (ОВЕРЛЕЙ) -->
+<div id="mobile-menu" class="fixed inset-0 bg-brand-blue z-[100] hidden flex-col p-6 text-white overflow-y-auto">
+<div class="flex justify-between items-center mb-10">
+<button id="close-menu-btn" type="button" aria-label="Закрыть меню" class="text-3xl"><i class="fa-solid fa-xmark"></i></button>
+<a href="./"><img src="img/imglogo.png" alt="ГидроДел" width="825" height="157" class="h-8 w-auto bg-white p-1 rounded"></a>
+<a href="tel:+78129246044" class="text-sm font-bold"><i class="fa-solid fa-phone mr-1"></i> +7 812 924-60-44</a>
+</div>
+<nav class="flex flex-col gap-4 text-lg font-light">
+<a href="./" class="hover:font-bold transition-all">Главная</a>
+<a href="./#s7" class="hover:font-bold transition-all">Наши работы</a>
+<a href="./#s8" class="hover:font-bold transition-all">Отзывы</a>
+<a href="#contacts" class="hover:font-bold transition-all">Контакты</a>
+<a href="podval.html" class="hover:font-bold transition-all mt-4 border-t border-white/30 pt-4">Гидроизоляция подвала</a>
+<a href="fundament.html" class="hover:font-bold transition-all">Гидроизоляция фундамента</a>
+<a href="parking.html" class="hover:font-bold transition-all">Гидроизоляция паркинга</a>
+<a href="basseyn.html" class="hover:font-bold transition-all">Гидроизоляция бассейна</a>
+<a href="inekciya.html" aria-current="page" class="font-bold text-sky-200 transition-all">Инъекция</a>
+</nav>
+</div>
 
     <!-- ЗАГОЛОВОК СТРАНИЦЫ -->
     <section class="bg-gray-900 text-white py-16 md:py-24 relative overflow-hidden">
@@ -145,31 +184,38 @@
     </section>
 
     <!-- ПОДВАЛ -->
-    <footer class="bg-brand-dark text-white py-12">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div>
-                <img src="img/imglogo.png" alt="ГидроДел" width="825" height="157" loading="lazy" class="h-10 w-auto bg-white p-1 rounded mb-4">
-                <p class="text-gray-400 text-sm">Компания «ГИДРОДЕЛ» предлагает широкий выбор услуг по гидроизоляции.</p>
-            </div>
-            <div>
-                <h4 class="font-bold text-lg mb-4">Контакты</h4>
-                <p class="text-gray-400 text-sm mb-2"><i class="fa-solid fa-phone mr-2"></i> <a href="tel:+78129246044" class="hover:text-white">+7 812 924-60-44</a></p>
-                <p class="text-gray-400 text-sm"><i class="fa-solid fa-envelope mr-2"></i> <a href="mailto:gidrodel2366@yandex.ru" class="hover:text-white">gidrodel2366@yandex.ru</a></p>
-            </div>
-            <div>
-                <h4 class="font-bold text-lg mb-4">Навигация</h4>
-                <ul class="text-gray-400 text-sm space-y-2">
-                    <li><a href="./" class="hover:text-white">Главная</a></li>
-                    <li><a href="./#s3" class="hover:text-white">Все услуги</a></li>
-                    <li><a href="privacy.html" class="hover:text-white">Политика конфиденциальности</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="text-center text-gray-500 text-xs mt-10 border-t border-gray-800 pt-6 px-4">
-            <p>&copy; 2026 ООО «ГидроДел» · ИНН 7810724981 · ОГРН 1187847080310. Все права защищены.</p>
-            <p class="mt-1">Информация на сайте, включая цены, носит справочный характер и не является публичной офертой (ст. 437 ГК РФ).</p>
-        </div>
-    </footer>
+    <footer id="contacts" class="bg-brand-dark text-white py-12">
+<div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+<div>
+<img src="img/imglogo.png" alt="ГидроДел" width="825" height="157" loading="lazy" class="h-10 w-auto bg-white p-1 rounded mb-4">
+<p class="text-gray-400 text-sm">Профессиональная гидроизоляция подвалов, фундаментов, паркингов и бассейнов в Санкт-Петербурге и Ленинградской области.</p>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-4">Контакты</h4>
+<p class="text-gray-400 text-sm mb-3 flex items-start">
+<i class="fa-solid fa-location-dot mr-2 mt-1"></i>
+<span>198188, г. Санкт-Петербург, вн. тер. г. муниципальный округ Автово, пр-кт Стачек, д. 72, литера А, помещ. 1-Н, помещ. 547.</span>
+</p>
+<p class="text-gray-400 text-sm mb-2"><i class="fa-solid fa-clock mr-2"></i> Пн–Пт: 09:00–18:00</p>
+<p class="text-gray-400 text-sm mb-2"><i class="fa-solid fa-phone mr-2"></i> <a href="tel:+78129246044" class="hover:text-white">+7 812 924-60-44</a></p>
+<p class="text-gray-400 text-sm"><i class="fa-solid fa-envelope mr-2"></i> <a href="mailto:gidrodel2366@yandex.ru" class="hover:text-white">gidrodel2366@yandex.ru</a></p>
+</div>
+<div>
+<h4 class="font-bold text-lg mb-4">Навигация</h4>
+<ul class="text-gray-400 text-sm space-y-2">
+<li><a href="./" class="hover:text-white">Главная</a></li>
+<li><a href="./#s3" class="hover:text-white">Услуги</a></li>
+<li><a href="./#s7" class="hover:text-white">Наши работы</a></li>
+<li><a href="./#s8" class="hover:text-white">Отзывы</a></li>
+<li><a href="privacy.html" class="hover:text-white">Политика конфиденциальности</a></li>
+</ul>
+</div>
+</div>
+<div class="text-center text-gray-500 text-xs mt-10 border-t border-gray-800 pt-6 px-4">
+<p>&copy; 2026 ООО «ГидроДел» · ИНН 7810724981 · ОГРН 1187847080310. Все права защищены.</p>
+<p class="mt-1">Информация на сайте, включая цены, носит справочный характер и не является публичной офертой (ст. 437 ГК РФ).</p>
+</div>
+</footer>
     <!-- КОМПАКТНОЕ ОКНО ЗАЯВКИ -->
     <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="if(event.target === this) closeOrderModal()">
         <div class="bg-white rounded-xl max-w-md w-full p-6 md:p-8 shadow-2xl relative">
@@ -275,6 +321,31 @@
             if (e.key === 'Escape') toggleContactFab(true);
         });
     </script>
+<!-- Скрипт для мобильного меню -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+const menuBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+const closeBtn = document.getElementById('close-menu-btn');
+if (!menuBtn || !mobileMenu || !closeBtn) return;
+function openMenu() {
+mobileMenu.classList.remove('hidden');
+mobileMenu.classList.add('flex');
+document.body.style.overflow = 'hidden';
+}
+function closeMenu() {
+mobileMenu.classList.add('hidden');
+mobileMenu.classList.remove('flex');
+document.body.style.overflow = '';
+}
+menuBtn.addEventListener('click', openMenu);
+closeBtn.addEventListener('click', closeMenu);
+mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', function(e) {
+if (e.key === 'Escape') closeMenu();
+});
+});
+</script>
 <script src="cookie-banner.js" defer></script>
 </body>
 </html>
