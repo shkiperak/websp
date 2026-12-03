@@ -816,7 +816,7 @@ if (e.key === 'Escape') closeMenu();
     var link=d.createElement('link');
     link.rel='stylesheet';
     link.href='https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css';
-    d.head.appendChild(link);
+    d.head.insertBefore(link,d.head.firstChild);
     var s=d.createElement('script');
     s.src='https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js';
     s.onload=function(){
