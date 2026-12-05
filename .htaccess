@@ -23,6 +23,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^uslugi/?$ https://gidrodel.ru/? [R=301,L,NC]
   RewriteRule ^gidroizolyatsiya-balkona/?$ https://gidrodel.ru/? [R=301,L,NC]
   RewriteRule ^kontakty/?$ https://gidrodel.ru/? [R=301,L,NC]
+  RewriteRule ^nashi-raboty/?$ https://gidrodel.ru/? [R=301,L,NC]
 </IfModule>
 
 # Сжатие текстовых файлов (HTML, CSS, JS, SVG, XML)
