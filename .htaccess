@@ -24,6 +24,17 @@ ErrorDocument 404 /404.html
   RewriteRule ^gidroizolyatsiya-balkona/?$ https://gidrodel.ru/? [R=301,L,NC]
   RewriteRule ^kontakty/?$ https://gidrodel.ru/? [R=301,L,NC]
   RewriteRule ^nashi-raboty/?$ https://gidrodel.ru/? [R=301,L,NC]
+
+  # Склейка http -> https и www -> без www (за 1 переход, с учётом прокси SpaceWeb)
+  RewriteCond %{HTTP_HOST} ^(www\.)?gidrodel\.ru$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteCond %{HTTP:X-HTTPS} !=1
+  RewriteCond %{HTTP:HTTPS} !=on [NC]
+  RewriteRule ^(.*)$ https://gidrodel.ru/$1 [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^www\.gidrodel\.ru$ [NC]
+  RewriteRule ^(.*)$ https://gidrodel.ru/$1 [R=301,L]
 </IfModule>
 
 # Сжатие текстовых файлов (HTML, CSS, JS, SVG, XML)
