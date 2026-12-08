@@ -192,7 +192,7 @@
             <div class="bg-white border border-gray-200 rounded-xl p-4 md:p-6 shadow-sm">
                 <div class="mb-4">
                     <h3 class="text-lg md:text-xl font-bold text-gray-900">Гидроизоляция чаш бассейнов</h3>
-                    <p class="text-sm text-gray-500 mt-1"><svg class="ic text-brand-blue mr-2" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></svg>г. Всеволожск и Санкт-Петербург · 2 фото</p>
+                    <p class="text-sm text-gray-500 mt-1"><svg class="ic text-brand-blue mr-2" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"/></svg>г. Всеволожск и Санкт-Петербург · 4 фото</p>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <button type="button" onclick="openCaseModal(0)" class="relative group h-64 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
@@ -200,6 +200,12 @@
                     </button>
                     <button type="button" onclick="openCaseModal(1)" class="relative group h-64 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
                         <img src="img/bass.webp" alt="Гидроизоляция чаши бассейна" width="659" height="500" loading="lazy" class="w-full h-full object-cover">
+                    </button>
+                    <button type="button" onclick="openCaseModal(2)" class="relative group h-64 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
+                        <img src="img/basik.webp" alt="Гидроизоляция чаши бассейна с полукруглыми ступенями" width="1024" height="768" loading="lazy" class="w-full h-full object-cover">
+                    </button>
+                    <button type="button" onclick="openCaseModal(3)" class="relative group h-64 rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer focus:outline-none">
+                        <img src="img/basik1.webp" alt="Гидроизоляция чаши бассейна с угловыми ступенями" width="1024" height="768" loading="lazy" class="w-full h-full object-cover">
                     </button>
                 </div>
                 <p class="text-xs text-gray-500 mt-4">Нажмите на любое фото, чтобы открыть его крупно</p>
@@ -283,7 +289,7 @@
 const caseProject = {
 title: "Гидроизоляция чаш бассейнов",
 address: "г. Всеволожск и Санкт-Петербург",
-photos: [{"src": "img/bassrum.webp", "type": ""}, {"src": "img/bass.webp", "type": ""}]
+photos: [{"src": "img/bassrum.webp", "type": ""}, {"src": "img/bass.webp", "type": ""}, {"src": "img/basik.webp", "type": ""}, {"src": "img/basik1.webp", "type": ""}]
 };
 let casePhotoIdx = 0;
 function openCaseModal(idx) {
