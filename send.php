@@ -56,7 +56,19 @@ if (is_file($lock_file)) {
 }
 @file_put_contents($lock_file, (string)$now, LOCK_EX);
 
-$to = 'gidrodel2366@yandex.ru';
+$config_path = __DIR__ . '/config.php';
+if (!is_file($config_path)) {
+    render_error_page('Ошибка конфигурации сервера', 'Пожалуйста, позвоните нам напрямую: +7 812 924-60-44');
+}
+$config = require $config_path;
+$to = isset($config['mail_to']) ? (string)$config['mail_to'] : '';
+$from_email = isset($config['mail_from']) ? (string)$config['mail_from'] : 'no-reply@gidrodel.ru';
+$log_file = isset($config['log_file']) ? (string)$config['log_file'] : (__DIR__ . '/leads.log');
+
+if ($to === '') {
+    render_error_page('Ошибка конфигурации сервера', 'Пожалуйста, позвоните нам напрямую: +7 812 924-60-44');
+}
+
 $subject_text = 'Новая заявка с сайта ГидроДел';
 $subject = '=?UTF-8?B?' . base64_encode($subject_text) . '?=';
 
@@ -70,13 +82,13 @@ $message .= "Согласие на обработку ПДн: да (152-ФЗ)\n"
 $message .= "----------------------------------------\n";
 $message .= "Дата: " . date('d.m.Y H:i') . "\n";
 
-$headers  = "From: GidroDel <no-reply@gidrodel.ru>\r\n";
-$headers .= "Reply-To: no-reply@gidrodel.ru\r\n";
+$headers  = "From: GidroDel <" . $from_email . ">\r\n";
+$headers .= "Reply-To: " . $from_email . "\r\n";
 $headers .= "MIME-Version: 1.0\r\n";
 $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 $headers .= "Content-Transfer-Encoding: 8bit\r\n";
 
-$sent = @mail($to, $subject, $message, $headers, '-fno-reply@gidrodel.ru');
+$sent = @mail($to, $subject, $message, $headers, '-f' . $from_email);
 
 // Резервная запись заявки в закрытый файл-лог на сервере
 $log_line = sprintf(
@@ -89,7 +101,7 @@ $log_line = sprintf(
     $work_type !== '' ? $work_type : '-',
     $details !== '' ? $details : '-'
 );
-@file_put_contents(__DIR__ . '/leads.log', $log_line, FILE_APPEND | LOCK_EX);
+@file_put_contents($log_file, $log_line, FILE_APPEND | LOCK_EX);
 ?>
 <!DOCTYPE html>
 <html lang="ru">

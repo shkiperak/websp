@@ -1,7 +1,7 @@
 ErrorDocument 404 /404.html
 
-# Запрет публичного доступа к файлу лога заявок
-<Files "leads.log">
+# Запрет публичного доступа к файлу лога заявок и конфигам
+<FilesMatch "^(leads\.log|config(\.example)?\.php)$">
   <IfModule mod_authz_core.c>
     Require all denied
   </IfModule>
@@ -9,7 +9,7 @@ ErrorDocument 404 /404.html
     Order allow,deny
     Deny from all
   </IfModule>
-</Files>
+</FilesMatch>
 
 # Редирект с /index.html и старых URL сайта (301 для сохранения веса в поиске)
 <IfModule mod_rewrite.c>
