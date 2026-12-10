@@ -35,26 +35,16 @@ $phone     = clean_field('phone', 40);
 $details   = clean_field('details', 1000);
 
 $digits = preg_replace('/\D+/', '', $phone);
-if ($phone === '' || strlen($digits) < 7 || strlen($digits) > 15) {
-    render_error_page('Укажите корректный номер телефона', 'Например: +7 812 924-60-44');
+$digits_len = strlen($digits);
+$is_ru_prefix = ($digits_len > 0 && ($digits[0] === '7' || $digits[0] === '8'));
+if ($phone === '' || $digits_len < 10 || $digits_len > 15 || ($is_ru_prefix && $digits_len !== 11)) {
+    render_error_page('Укажите полный номер телефона', 'Введите номер полностью, например: +7 (812) 924-60-44');
 }
 
 $consent = (isset($_POST['consent']) && (string)$_POST['consent'] === '1');
 if (!$consent) {
     render_error_page('Необходимо согласие на обработку персональных данных', 'Поставьте галочку согласия под формой и отправьте заявку повторно.');
 }
-
-// Простая защита от частого спам-флуда (1 заявка раз в 30 секунд с одного IP)
-$ip = isset($_SERVER['REMOTE_ADDR']) ? preg_replace('/[^0-9a-fA-F:\.]/', '', (string)$_SERVER['REMOTE_ADDR']) : 'unknown';
-$lock_file = sys_get_temp_dir() . '/gidrodel_rate_' . md5($ip) . '.txt';
-$now = time();
-if (is_file($lock_file)) {
-    $last = (int)@file_get_contents($lock_file);
-    if ($last > 0 && ($now - $last) < 30) {
-        render_error_page('Заявка уже отправлена', 'Подождите 30 секунд перед повторной отправкой или позвоните нам: +7 812 924-60-44');
-    }
-}
-@file_put_contents($lock_file, (string)$now, LOCK_EX);
 
 $config_path = __DIR__ . '/config.php';
 if (!is_file($config_path)) {
@@ -64,10 +54,65 @@ $config = require $config_path;
 $to = isset($config['mail_to']) ? (string)$config['mail_to'] : '';
 $from_email = isset($config['mail_from']) ? (string)$config['mail_from'] : 'no-reply@gidrodel.ru';
 $log_file = isset($config['log_file']) ? (string)$config['log_file'] : (__DIR__ . '/leads.log');
+$captcha_secret = isset($config['captcha_secret']) ? (string)$config['captcha_secret'] : '';
 
-if ($to === '') {
+if ($to === '' || $captcha_secret === '') {
     render_error_page('Ошибка конфигурации сервера', 'Пожалуйста, позвоните нам напрямую: +7 812 924-60-44');
 }
+
+$captcha_token  = isset($_POST['captcha_token']) ? trim((string)$_POST['captcha_token']) : '';
+$captcha_choice = isset($_POST['captcha_choice']) ? trim((string)$_POST['captcha_choice']) : '';
+if ($captcha_token === '' || $captcha_choice === '') {
+    render_error_page('Подтвердите, что вы человек', 'Выберите нужную иконку под формой и отправьте заявку повторно.');
+}
+
+$parts = explode('.', $captcha_token, 2);
+if (count($parts) !== 2) {
+    render_error_page('Ошибка проверки', 'Вернитесь назад, обновите страницу и выберите иконку заново.');
+}
+$payload_b64 = $parts[0];
+$sig = $parts[1];
+$expected_sig = hash_hmac('sha256', $payload_b64, $captcha_secret);
+if (!hash_equals($expected_sig, $sig)) {
+    render_error_page('Ошибка проверки', 'Вернитесь назад, обновите страницу и выберите иконку заново.');
+}
+
+$payload_raw = base64_decode(strtr($payload_b64, '-_', '+/'), true);
+$payload_parts = $payload_raw !== false ? explode('|', $payload_raw, 3) : [];
+if (count($payload_parts) !== 3) {
+    render_error_page('Ошибка проверки', 'Вернитесь назад, обновите страницу и выберите иконку заново.');
+}
+$issued_at = (int)$payload_parts[0];
+$answer    = $payload_parts[1];
+$nonce     = preg_replace('/[^a-f0-9]/', '', $payload_parts[2]);
+$now       = time();
+
+if ($issued_at <= 0 || ($now - $issued_at) > 7200) {
+    render_error_page('Время проверки истекло', 'Вернитесь назад, обновите страницу, выберите иконку и отправьте заявку.');
+}
+if (($now - $issued_at) < 3) {
+    render_error_page('Слишком быстрая отправка', 'Пожалуйста, выберите иконку под формой и отправьте заявку ещё раз.');
+}
+if (!hash_equals($answer, $captcha_choice)) {
+    render_error_page('Выбрана неверная иконка', 'Вернитесь назад и выберите правильную иконку под формой.');
+}
+
+$nonce_file = sys_get_temp_dir() . '/gidrodel_cap_' . $nonce . '.txt';
+if ($nonce === '' || is_file($nonce_file)) {
+    render_error_page('Проверка уже использована', 'Вернитесь назад, обновите страницу и отправьте заявку повторно.');
+}
+@file_put_contents($nonce_file, (string)$now, LOCK_EX);
+
+// Простая защита от частого спам-флуда (1 заявка раз в 30 секунд с одного IP)
+$ip = isset($_SERVER['REMOTE_ADDR']) ? preg_replace('/[^0-9a-fA-F:\.]/', '', (string)$_SERVER['REMOTE_ADDR']) : 'unknown';
+$lock_file = sys_get_temp_dir() . '/gidrodel_rate_' . md5($ip) . '.txt';
+if (is_file($lock_file)) {
+    $last = (int)@file_get_contents($lock_file);
+    if ($last > 0 && ($now - $last) < 30) {
+        render_error_page('Заявка уже отправлена', 'Подождите 30 секунд перед повторной отправкой или позвоните нам: +7 812 924-60-44');
+    }
+}
+@file_put_contents($lock_file, (string)$now, LOCK_EX);
 
 $subject_text = 'Новая заявка с сайта ГидроДел';
 $subject = '=?UTF-8?B?' . base64_encode($subject_text) . '?=';
